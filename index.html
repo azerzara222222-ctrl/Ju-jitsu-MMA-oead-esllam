@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Ju-jitsu-MMA / oead esllam</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
+        .box { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); padding: 25px; border-radius: 20px; width: 100%; max-width: 450px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+        h1 { font-size: 1.2em; color: #f39c12; margin-bottom: 20px; }
+        h2 { color: #f39c12; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #444; background: #fff; color: #333; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; margin-top: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-entry { background: #3498db; color: white; }
+        .btn-reg { background: #27ae60; color: white; }
+        .btn-back { background: #7f8c8d; color: white; }
+        .btn-tour { background: #e67e22; color: white; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.9em; }
+        th, td { border: 1px solid rgba(255,255,255,0.2); padding: 8px; text-align: center; }
+        .alert { color: #e74c3c; font-weight: bold; margin: 10px 0; background: rgba(231, 76, 60, 0.1); padding: 8px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="box" id="app"></div>
+
+<script>
+    const db = {
+        "Ju-Jutsu/Hamza": { name: "بشيري حمزة", pass: "حمزة2018", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Youssef": { name: "قردوبة يوسف", pass: "يوسف2013", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Ayoub": { name: "قردوبة أيوب", pass: "أيوب2017", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Moaadh": { name: "لحمر معاذ عبد السميع", pass: "معاذ2019", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Mohamed": { name: "بيوض محمد عبد الحكيم", pass: "محمد2019", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Adem": { name: "مهداوي آدم وليد", pass: "آدم2019", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Ishak": { name: "لقرع إسحاق", pass: "إسحاق2016", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/YoussefL": { name: "لعبش يوسف", pass: "يوسف2013", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Tadj": { name: "لعبش تاج الدين", pass: "تاج2012", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Yassine": { name: "عكرمي ياسين", pass: "ياسين2010", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Abdallah": { name: "بن جمعة عبد الله", pass: "عبد الله2015", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Abdellatif": { name: "بركات عبد اللطيف", pass: "عبد اللطيف2018", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Kholoud": { name: "بركات خلود", pass: "خلود2014", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Abdeljalil": { name: "مباركي عبد الجليل", pass: "عبد الجليل2018", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Souhaib": { name: "بلجيلالي صهيب", pass: "صهيب2019", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
+        "Ju-Jutsu/Younes": { name: "بن عبد القادر يونس", pass: "يونس2016", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" }
+    };
+
+    function renderLogin() {
+        document.getElementById('app').innerHTML = `
+            <h1>Ju-jitsu-MMA / oead esllam</h1>
+            <h2>تسجيل الدخول</h2>
+            <input type="text" id="u" placeholder="اسم المستخدم">
+            <input type="password" id="p" placeholder="كلمة المرور">
+            <button class="btn-entry" onclick="login()">دخول</button>
+            <button class="btn-reg" onclick="renderReg()">تسجيل رياضي جديد</button>
+        `;
+    }
+
+    function login() {
+        let u = document.getElementById('u').value.trim();
+        let p = document.getElementById('p').value.trim();
+        if(db[u] && db[u].pass == p) {
+            document.getElementById('app').innerHTML = `
+                <h2>أهلاً بك ${db[u].name}</h2>
+                <div style="text-align: right; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px;">
+                    <p><b>الرتبة:</b> ${db[u].rank}</p>
+                    <p><b>التخصص:</b> ${db[u].spec}</p>
+                </div>
+                <div class="alert">⏳ باقي 8 أيام على نهاية الشهر</div>
+                <table>
+                    <tr><th>اليوم</th><th>التوقيت</th><th>التخصص</th></tr>
+                    <tr><td>الاثنين</td><td>17:30-19:00</td><td>Kung-fu/Sanda</td></tr>
+                    <tr><td>الأربعاء</td><td>17:30-19:00</td><td>Ju-Jutsu/Niwaza</td></tr>
+                    <tr><td>الجمعة</td><td>17:00-19:00</td><td>MMA</td></tr>
+                </table>
+                <button class="btn-tour" onclick="alert('البطولات معلقة حتى افتتاح موسم رياضي جديد من الاتحادية')">البطولات</button>
+                <button class="btn-back" onclick="renderLogin()">تسجيل خروج</button>
+            `;
+        } else { alert("بيانات خاطئة!"); }
+    }
+
+    function renderReg() {
+        document.getElementById('app').innerHTML = `
+            <h3>طلبات التسجيل</h3>
+            <ul style="text-align:right; font-size: 0.9em;">
+                <li>شهادة ميلاد.</li>
+                <li>صورتين شمسيتين.</li>
+                <li>استمارة تُأخذ من المدرب.</li>
+                <li>800 دج {300 دج حقوق تأمين} + {500 دج حقوق التسجيل}.</li>
+            </ul>
+            <button class="btn-back" onclick="renderLogin()">العودة للرئيسية</button>
+        `;
+    }
+    renderLogin();
+</script>
+</body>
+</html>
