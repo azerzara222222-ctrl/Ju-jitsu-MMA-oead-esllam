@@ -4,90 +4,106 @@
     <meta charset="UTF-8">
     <title>Ju-jitsu-MMA / oead esllam</title>
     <style>
-        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
-        .box { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); padding: 25px; border-radius: 20px; width: 100%; max-width: 450px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
-        h1 { font-size: 1.2em; color: #f39c12; margin-bottom: 20px; }
-        h2 { color: #f39c12; }
-        input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #444; background: #fff; color: #333; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; margin-top: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .btn-entry { background: #3498db; color: white; }
-        .btn-reg { background: #27ae60; color: white; }
-        .btn-back { background: #7f8c8d; color: white; }
-        .btn-tour { background: #e67e22; color: white; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.9em; }
-        th, td { border: 1px solid rgba(255,255,255,0.2); padding: 8px; text-align: center; }
-        .alert { color: #e74c3c; font-weight: bold; margin: 10px 0; background: rgba(231, 76, 60, 0.1); padding: 8px; border-radius: 5px; }
+        body { font-family: sans-serif; background: #0f3460; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .box { background: #1a1a2e; padding: 25px; border-radius: 20px; width: 90%; max-width: 400px; border: 2px solid #f39c12; }
+        input, textarea { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #444; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; margin: 5px 0; background: #f39c12; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .error { color: #ff7675; font-size: 0.9em; margin-top: 10px; display: none; }
+        .card { background: white; color: black; padding: 20px; border-radius: 15px; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85em; }
+        th, td { border: 1px solid #999; padding: 6px; text-align: center; }
     </style>
 </head>
 <body>
-
 <div class="box" id="app"></div>
 
 <script>
-    const db = {
-        "Ju-Jutsu/Hamza": { name: "بشيري حمزة", pass: "حمزة2018", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Youssef": { name: "قردوبة يوسف", pass: "يوسف2013", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Ayoub": { name: "قردوبة أيوب", pass: "أيوب2017", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Moaadh": { name: "لحمر معاذ عبد السميع", pass: "معاذ2019", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Mohamed": { name: "بيوض محمد عبد الحكيم", pass: "محمد2019", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Adem": { name: "مهداوي آدم وليد", pass: "آدم2019", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Ishak": { name: "لقرع إسحاق", pass: "إسحاق2016", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/YoussefL": { name: "لعبش يوسف", pass: "يوسف2013", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Tadj": { name: "لعبش تاج الدين", pass: "تاج2012", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Yassine": { name: "عكرمي ياسين", pass: "ياسين2010", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Abdallah": { name: "بن جمعة عبد الله", pass: "عبد الله2015", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Abdellatif": { name: "بركات عبد اللطيف", pass: "عبد اللطيف2018", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Kholoud": { name: "بركات خلود", pass: "خلود2014", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Abdeljalil": { name: "مباركي عبد الجليل", pass: "عبد الجليل2018", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Souhaib": { name: "بلجيلالي صهيب", pass: "صهيب2019", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" },
-        "Ju-Jutsu/Younes": { name: "بن عبد القادر يونس", pass: "يونس2016", rank: "فئة التكوين", spec: "Ju-jutsu/MMA" }
-    };
+    let db = JSON.parse(localStorage.getItem('bjj_final_db')) || {};
+    function save() { localStorage.setItem('bjj_final_db', JSON.stringify(db)); }
 
     function renderLogin() {
         document.getElementById('app').innerHTML = `
-            <h1>Ju-jitsu-MMA / oead esllam</h1>
-            <h2>تسجيل الدخول</h2>
-            <input type="text" id="u" placeholder="اسم المستخدم">
+            <h1>Ju-jitsu-MMA</h1>
+            <img src="https://i.ibb.co/yF8BNYVj/image.jpg" style="width:100%; border-radius:50%; border:3px solid #f39c12;">
+            <input type="text" id="u" placeholder="اسم المستخدم (رقم الهاتف)">
             <input type="password" id="p" placeholder="كلمة المرور">
-            <button class="btn-entry" onclick="login()">دخول</button>
-            <button class="btn-reg" onclick="renderReg()">تسجيل رياضي جديد</button>
+            <button onclick="login()">دخول</button>
+            <div id="err" class="error">بيانات خاطئة!</div>
+            <button onclick="renderReq()" style="background:#7f8c8d">متطلبات التسجيل</button>
         `;
     }
 
     function login() {
         let u = document.getElementById('u').value.trim();
         let p = document.getElementById('p').value.trim();
-        if(db[u] && db[u].pass == p) {
-            document.getElementById('app').innerHTML = `
-                <h2>أهلاً بك ${db[u].name}</h2>
-                <div style="text-align: right; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px;">
-                    <p><b>الرتبة:</b> ${db[u].rank}</p>
-                    <p><b>التخصص:</b> ${db[u].spec}</p>
-                </div>
-                <div class="alert">⏳ باقي 8 أيام على نهاية الشهر</div>
-                <table>
-                    <tr><th>اليوم</th><th>التوقيت</th><th>التخصص</th></tr>
-                    <tr><td>الاثنين</td><td>17:30-19:00</td><td>Kung-fu/Sanda</td></tr>
-                    <tr><td>الأربعاء</td><td>17:30-19:00</td><td>Ju-Jutsu/Niwaza</td></tr>
-                    <tr><td>الجمعة</td><td>17:00-19:00</td><td>MMA</td></tr>
-                </table>
-                <button class="btn-tour" onclick="alert('البطولات معلقة حتى افتتاح موسم رياضي جديد من الاتحادية')">البطولات</button>
-                <button class="btn-back" onclick="renderLogin()">تسجيل خروج</button>
-            `;
-        } else { alert("بيانات خاطئة!"); }
+        if(u === "0795760635" && p === "bjj.oued.slam") renderAdmin();
+        else if(db[u] && db[u].pass === p) renderUser(u);
+        else document.getElementById('err').style.display = 'block';
     }
 
-    function renderReg() {
+    function renderAdmin() {
+        let list = Object.keys(db).map(u => `
+            <div style="background:white; color:black; padding:10px; margin:5px 0; border-radius:8px;">
+                ${db[u].name} <button onclick="renderEdit('${u}')" style="width:auto; padding:5px;">تعديل</button>
+            </div>`).join('');
+        document.getElementById('app').innerHTML = `<h1>الإدارة</h1><button onclick="renderEdit()">إضافة مقاتل</button>${list}<button onclick="renderLogin()">خروج</button>`;
+    }
+
+    function renderEdit(u = null) {
+        let d = u ? db[u] : { name:"", pass:"", birth:"", rank:"", absences:0, advice:"", champs:"" };
         document.getElementById('app').innerHTML = `
-            <h3>طلبات التسجيل</h3>
-            <ul style="text-align:right; font-size: 0.9em;">
-                <li>شهادة ميلاد.</li>
-                <li>صورتين شمسيتين.</li>
-                <li>استمارة تُأخذ من المدرب.</li>
-                <li>800 دج {300 دج حقوق تأمين} + {500 دج حقوق التسجيل}.</li>
-            </ul>
-            <button class="btn-back" onclick="renderLogin()">العودة للرئيسية</button>
+            <h3>${u ? 'تعديل بيانات' : 'إضافة مقاتل'}</h3>
+            <input type="text" id="name" value="${d.name}" placeholder="الاسم">
+            <input type="text" id="id" value="${u || ''}" placeholder="رقم الهاتف (المستخدم)" ${u?'disabled':''}>
+            <input type="text" id="pass" value="${d.pass}" placeholder="كلمة المرور">
+            <input type="date" id="birth" value="${d.birth}">
+            <input type="text" id="rank" value="${d.rank}" placeholder="الرتبة">
+            <input type="number" id="abs" value="${d.absences}" placeholder="الغيابات">
+            <textarea id="adv" placeholder="نصيحة للبطل">${d.advice}</textarea>
+            <textarea id="champs" placeholder="البطولات">${d.champs}</textarea>
+            <button onclick="saveData()">حفظ</button>
+            <button onclick="renderAdmin()" style="background:#ff7675">إلغاء</button>
         `;
+    }
+
+    function saveData() {
+        let id = document.getElementById('id').value.trim();
+        if(!id) return;
+        db[id] = {
+            name: document.getElementById('name').value,
+            pass: document.getElementById('pass').value,
+            birth: document.getElementById('birth').value,
+            rank: document.getElementById('rank').value,
+            absences: document.getElementById('abs').value,
+            advice: document.getElementById('adv').value,
+            champs: document.getElementById('champs').value
+        };
+        save(); renderAdmin();
+    }
+
+    function renderUser(u) {
+        let d = db[u];
+        document.getElementById('app').innerHTML = `
+            <h1>بطاقة تعريف المقاتل</h1>
+            <div class="card">
+                <p><b>الاسم:</b> ${d.name}</p>
+                <p><b>تاريخ الميلاد:</b> ${d.birth}</p>
+                <p><b>الرتبة:</b> ${d.rank}</p>
+                <p><b>الغيابات:</b> ${d.absences}</p>
+                <p><b>💡 نصيحة للبطل:</b> ${d.advice}</p>
+                <p><b>🏆 البطولات:</b> ${d.champs}</p>
+                <table>
+                    <tr><th>اليوم</th><th>التوقيت</th><th>التخصص</th></tr>
+                    <tr><td>الاثنين</td><td>17:30</td><td>Kung-fu</td></tr>
+                    <tr><td>الأربعاء</td><td>17:30</td><td>Ju-Jutsu</td></tr>
+                    <tr><td>الجمعة</td><td>17:30</td><td>MMA</td></tr>
+                </table>
+            </div><button onclick="renderLogin()">خروج</button>
+        `;
+    }
+
+    function renderReq() {
+        document.getElementById('app').innerHTML = `<h3>متطلبات التسجيل</h3><div class="card" style="text-align:right">• شهادة ميلاد أصلية.<br>• صورتين شمسيتين.<br>• استمارة معلومات من المدرب.<br>• حقوق التسجيل والتأمين: 800 دج.</div><button onclick="renderLogin()">العودة</button>`;
     }
     renderLogin();
 </script>
